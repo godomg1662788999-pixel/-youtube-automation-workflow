@@ -1,0 +1,10 @@
+{
+  "channel_name": "Psychology Shorts",
+  "niche": "Psychology and Human Behaviour",
+  "language": "English",
+  "video_type": "Faceless YouTube Shorts",
+  "video_duration_seconds": 40,
+  "target_platform": "YouTube Shorts",
+  "status": "draft_only",
+  "auto_publish": false
+}
