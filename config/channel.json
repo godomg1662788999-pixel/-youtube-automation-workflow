@@ -1,0 +1,16 @@
+-youtube-automation-workflow/
+│
+├── .github/
+│   └── workflows/
+│       └── shorts.yml
+├── config/
+│   └── channel.json
+├── scripts/
+│   ├── generate_ideas.py
+│   ├── generate_script.py
+│   └── create_video.py
+├── templates/
+│   └── short_template.txt
+├── output/
+├── requirements.txt
+└── README.md
