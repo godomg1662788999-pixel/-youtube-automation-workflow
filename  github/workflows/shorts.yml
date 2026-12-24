@@ -1,0 +1,39 @@
+name: YouTube Shorts Workflow
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'config/**'
+      - 'scripts/**'
+      - 'templates/**'
+      - 'requirements.txt'
+      - '.github/workflows/shorts.yml'
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate ideas
+        run: python scripts/generate_ideas.py
+
+      - name: Generate scripts
+        run: python scripts/generate_script.py
+
+      - name: Create storyboards
+        run: python scripts/create_video.py
+
+      - name: Save generated files
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-drafts
+          path: output/
